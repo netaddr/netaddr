@@ -1,4 +1,4 @@
-coverage==6.5.0
+coverage==7.17.2
 iniconfig==2.0.0
 packaging==23.2
 pluggy==1.2.0
