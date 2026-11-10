@@ -6,7 +6,7 @@ authors = ["Your Name <you@example.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 sphinx = "^7.2.6"
 furo = "^2023.9.10"
 sphinx-issues = "^4.0.0"

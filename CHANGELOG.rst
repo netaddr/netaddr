@@ -6,6 +6,10 @@ NEXT_NETADDR_VERSION
 
 Date: not released yet
 
+Removed:
+
+* Drop support for Python 3.7 through 3.10, including the corresponding PyPy versions.
+
 --------------
 Release: 1.3.0
 --------------
