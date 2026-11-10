@@ -9,10 +9,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        # Not all Python versions are available in the latest Ubuntu environments
-        # so pin this to 20.04.
         os:
-          - ubuntu-20.04
+          - ubuntu-24.04
           - macos-latest
           - windows-latest
         python-version:
