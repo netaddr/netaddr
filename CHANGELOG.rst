@@ -6,6 +6,10 @@ NEXT_NETADDR_VERSION
 
 Date: not released yet
 
+Added:
+
+* Declare support for CPython 3.13, 3.14, and 3.15 and PyPy 3.11 and 3.12.
+
 Removed:
 
 * Drop support for Python 3.7 through 3.10, including the corresponding PyPy versions.
