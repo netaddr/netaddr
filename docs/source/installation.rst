@@ -49,6 +49,10 @@ Example commands:
     # The CLI tool
     sudo dnf install python3-netaddr-shell
 
+    # openSUSE
+    # Base installation and the CLI tool
+    sudo zypper install python3-netaddr
+
 --------------------------------
 Installing from a source package
 --------------------------------
