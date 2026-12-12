@@ -867,7 +867,7 @@ FIXED Issue 53 - http://code.google.com/p/netaddr/issues/detail?id=53
 
 FIXED Issue 54 - http://code.google.com/p/netaddr/issues/detail?id=54
 
-    - IP recognition failure 
+    - IP recognition failure
 
 FIXED Issue 55 - http://code.google.com/p/netaddr/issues/detail?id=55
 
@@ -982,7 +982,7 @@ Changes since 0.7
 * Renamed the netaddr shell script from 'nash' to plain 'netaddr'. This
   is to avoid a potentially nasty clash with an important Linux tool
   with the same name.
-  
+
   Thanks to John Eckersberg for spotting this one early!
 
 * Updated IANA and IEEE data files with latest versions.
@@ -1030,7 +1030,7 @@ Some highlights of what has changed :-
 
 * Many operations that were previously static class methods are now presented as
   functions in the relevant modules. See the API documentation for details.
-  
+
 * The IP and CIDR classes have been replaced with two new classes called
   IPAddress and IPNetwork respectively. This name change is important as the IP
   part of netaddr has been completed redesigned. The notion of an individual IP
@@ -1043,7 +1043,7 @@ Some highlights of what has changed :-
   has also been exposed via handy functions.
 
 * IP globbing routines (previous known as Wildcards) have been moved into
-  their own submodule. 
+  their own submodule.
 
 * Added a new IPSet class which fully emulates mutable Python sets. This
   replaces a lot of half-baked experimental classes found in 0.5.x and 0.6.x
@@ -1108,8 +1108,8 @@ Changes since 0.6.2
 
 * Fixed line endings in a number of new files created under Windows.
 
-* Tweaked the ordering of values in tuple passed into the hash() function in 
-  the __hash__ method of the IP and IPRange classes to make it the same as 
+* Tweaked the ordering of values in tuple passed into the hash() function in
+  the __hash__ method of the IP and IPRange classes to make it the same as
   the values used for comparisons implemented in the __eq__ method (Python
   best practice).
 
@@ -1153,7 +1153,7 @@ Date: 13th Apr 2009
 Changes since 0.6.1
 ^^^^^^^^^^^^^^^^^^^
 
-* Refreshed IEEE and IANA data files with latest revisions from their 
+* Refreshed IEEE and IANA data files with latest revisions from their
   respective URLs.
 
   - IANA IPv4 Address Space Registry (last updated 2009-03-11)
@@ -1162,7 +1162,7 @@ Changes since 0.6.1
 
   - IEEE OUI and IAB files (last updated 2009-04-13)
 
-* Added get_latest_files() functions to both the netaddr.eui and 
+* Added get_latest_files() functions to both the netaddr.eui and
   netaddr.ip modules to assist in automating release builds.
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1186,22 +1186,22 @@ Changes since 0.6
   bundled with netaddr.
 
 * Minimum Python version required is now 2.4.x changed from 2.3.x.
-  
+
   - Python 2.3 compatibility code in many sections of code have been removed.
-  
-  - the @property and @staticmethod decorators are now used throughout the 
+
+  - the @property and @staticmethod decorators are now used throughout the
     code along with the reversed() and sorted() builtin iterators.
-    
+
   - A specific version check has also been added that will raise RuntimeError
     exceptions if you run netaddr on a Python interpreter version < 2.4.x.
 
-* Integer addresses passed to the IP() and EUI() constructors no longer 
+* Integer addresses passed to the IP() and EUI() constructors no longer
   require a mandatory second address type (AT_*) argument in most cases. This
   is now only really required to disambiguate between IPv4/IPv6 addresses with
-  the same numerical value. The same behaviour applies to EUI-48/EUI-64 
-  identifiers. A small speed boost is achieved if the 2nd address type 
+  the same numerical value. The same behaviour applies to EUI-48/EUI-64
+  identifiers. A small speed boost is achieved if the 2nd address type
   argument is explicitly provided.
-  
+
 * IPv6 addresses returned by EUI.ipv6_link_local() now always have a subnet
   prefix of /64.
 
@@ -1209,7 +1209,7 @@ Changes since 0.6
   been changed (again). They now sort initially by first address and then
   by network block size from largest to smallest which feels more natural.
 
-* Fixed a bug in the CIDR.abbrev_to_verbose() static method where IPv4 
+* Fixed a bug in the CIDR.abbrev_to_verbose() static method where IPv4
   addresses with 4 octets (i.e. non-partial addresses) were being assigned
   subnet prefixes using abbreviated rules. All complete IPv4 addresses should
   always get a /32 prefix where it is not explicitly provided.
@@ -1226,7 +1226,7 @@ Changes since 0.6
   For the CIDR 192.0.2.0/24, previous will return 192.0.1.0/24 and next
   will return 192.0.3.0/24. Also accepts and optional step size (default
   is 1).
-  
+
 * Added the supernet() method to the CIDR class which returns a generator of
   all the subnets that contain the current CIDR found by decrementing the
   prefixlen value for each step until it reaches zero.
@@ -1235,7 +1235,7 @@ Changes since 0.6
   important constants and functions.
 
 * Removed the uppercase options from the Strategy constructors and internals
-  as this behaviour can be easily replicated using the word_fmt option 
+  as this behaviour can be easily replicated using the word_fmt option
   instead and requires less code (word_fmt='%X').
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1276,54 +1276,54 @@ Changes since 0.5.x
   3 new sub namespaces have been added :-
 
   - netaddr.eui
-  
+
   Currently contains IEEE OUI and IAB classes and lookup code.
-  
+
   - netaddr.ip
 
   Currently contains IANA IPv4, IPv6 and IPv4 multicast lookup code.
 
   - netaddr.core
 
-  Currently contains only a couple of classes that are shared between code in 
+  Currently contains only a couple of classes that are shared between code in
   netaddr.eui and netaddr.ip.
 
   Please Note: This change is part of a two stage internal restructuring of
   netaddr. In future releases, layer-2 MAC/EUI functionality will be separated
-  from and layer-3 IP, CIDR and Wildcard functionality. All shared code will 
+  from and layer-3 IP, CIDR and Wildcard functionality. All shared code will
   be moved to netaddr.core. When the migration is complete (expected in 0.7)
   the netaddr.address and netaddr.strategy namespaces will be removed. Please
   endeavour to access everything you need via the top-level netaddr namespace
-  from this release onwards. See netaddr.__all__ for details of constants, 
+  from this release onwards. See netaddr.__all__ for details of constants,
   objects, classes and functions intended for the public interface.
 
 * Addition of IEEE and IANA informational lookups
 
-  - the IP() and EUI() classes now have an additional info() method through 
+  - the IP() and EUI() classes now have an additional info() method through
     which contextual information about your addresses can be accessed. This
-    data is published by IANA and the IEEE respectively and sourced directly 
+    data is published by IANA and the IEEE respectively and sourced directly
     from text files bundled with netaddr that are available for download
     publicly online. Details are available in the docstring of the relevant
-    parsing classes. Subsequent netaddr releases will endeavour to keep 
+    parsing classes. Subsequent netaddr releases will endeavour to keep
     up-to-date with any updates to these files.
-    
+
   - the EUI() class has been updated with the addition of the OUI() and IAB()
     classes. They provide object based access to returned via the EUI.info()
     method. Please see API docs included with netaddr for details.
-    
+
   - added new NotRegisteredError exception that is raised when an EUI doesn't
     match any currently registration entries in the IEEE registry files.
 
 * Addr() class removed from the public interface
 
   - This class is only ever meant to be used internally and its usage may soon
-    be deprecated in favour converting it into an abstract base class in 
+    be deprecated in favour converting it into an abstract base class in
     future releases.
-    
+
 * Deletion of AddrRange() class
 
   - replaced with the more specific IPRange() class. AddrRange() wasn't
-    very useful in practice. Too much time has been spent explaining its 
+    very useful in practice. Too much time has been spent explaining its
     theoretical merits over its actual practicality for every day use.
 
 * Addition of new IPRange() class
@@ -1331,7 +1331,7 @@ Changes since 0.5.x
   - the new base class for CIDR() and Wildcard().
 
   - a 'killer feature' of this new class are the new methods iprange(),
-    cidrs() and wildcard() which allow you to use and switch between all 
+    cidrs() and wildcard() which allow you to use and switch between all
     3 formats easily. IPRange('x', 'y').cidrs() is particularly useful
     returning all the intervening CIDRs between 2 arbitrary IP addresses.
 
@@ -1342,8 +1342,8 @@ Changes since 0.5.x
     suitable format().
 
 * IP() class updates
-  
-  - is_netmask() and is_hostmask() methods have been optimised and are now 
+
+  - is_netmask() and is_hostmask() methods have been optimised and are now
     both approximately 4 times faster than previously!
 
   - added wildcard() and iprange() methods that return pre-initialised
@@ -1353,16 +1353,16 @@ Changes since 0.5.x
     prefixlen property now also support IPv6 options for returning IPv4-mapped
     or IPv4-compatible IPv6 addresses.
 
-  - added new methods is_loopback(), is_private(), is_link_local(), 
+  - added new methods is_loopback(), is_private(), is_link_local(),
     is_ipv4_mapped() and is_ipv4_compat() which are all self explanatory.
-    
-  - added a bin() method which provides an IP address in the same format 
-    as the standard Python bin() builtin type ('0bxxx') now available in 
+
+  - added a bin() method which provides an IP address in the same format
+    as the standard Python bin() builtin type ('0bxxx') now available in
     Python 2.6.x and higher.
-    
-  - added a packed() method which provides an IP address in packed binary 
+
+  - added a packed() method which provides an IP address in packed binary
     string format, suitable for passing directly to Python socket calls.
-    
+
 * nrange() generator function updates
 
   - by default this now returns IP() objects instead of Addr() objects.
@@ -1372,29 +1372,29 @@ Changes since 0.5.x
   - the 'strict_bitmask' option in the CIDR class constructor has been had a
     name change and is now just 'strict' (less typing).
 
-  - support for Cisco ACL-style (hostmask) prefixes. Also available to the 
-    IP() class. They are converted to their netmask equivalents before being 
+  - support for Cisco ACL-style (hostmask) prefixes. Also available to the
+    IP() class. They are converted to their netmask equivalents before being
     applied to the base address.
 
-  - added a new subnet() generator method that returns iterators to subnet 
+  - added a new subnet() generator method that returns iterators to subnet
     CIDRs found within the current CIDR object's boundaries e.g. a /24 CIDR
     can provide address with subnet prefixes between a /25 and /32.
 
-  - added a new span() method which takes a list of IP, IPRange, CIDR and/or 
-    Wildcards returning a single CIDR that 'spans' the lowest and highest 
-    boundary addresses. An important property of this class is that only a 
+  - added a new span() method which takes a list of IP, IPRange, CIDR and/or
+    Wildcards returning a single CIDR that 'spans' the lowest and highest
+    boundary addresses. An important property of this class is that only a
     single CIDR is returned and that it (potentially) overlaps the start and
-    end addresses. The most important aspect of this method is that it 
-    identifies the left-most set of bits that are common to all supplied 
+    end addresses. The most important aspect of this method is that it
+    identifies the left-most set of bits that are common to all supplied
     addresses. It is the plumbing that makes a lot of other features function
     correctly.
 
-  - although IPv6 doesn't support the concept of a broadcast address, after 
+  - although IPv6 doesn't support the concept of a broadcast address, after
     some pondering I've decide to add network() and broadcast() methods to the
-    CIDR class. It is an interface quirk that users expect so it has been 
+    CIDR class. It is an interface quirk that users expect so it has been
     added for ease of use.
-    
-  - the methods network(), broadcast(), hostmask() and netmask() have been 
+
+  - the methods network(), broadcast(), hostmask() and netmask() have been
     wrapped in property() builtin calls to make them appear as read-only
     properties.
 
@@ -1407,7 +1407,7 @@ Changes since 0.5.x
 
   - Using ``repr()`` now assume that you have performed a ``from netaddr import *``
     before you execute them. They no longer specify the originating namespace
-    of objects which is a bit unnecessary and a lot to read on-screen.They 
+    of objects which is a bit unnecessary and a lot to read on-screen.They
     will also be moving around within the namespace shortly anyway so its
     best not to think of them as being anywhere other than directly below
     netaddr itself.
@@ -1435,7 +1435,7 @@ Changes since 0.5.x
 Specific bug fixes addressed in this release
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* Finally fixed the IPv6 string address compression algorithm so that it 
+* Finally fixed the IPv6 string address compression algorithm so that it
   is now compliant with the socket modules inet_ntop() and inet_pton() calls.
   (not available on all platforms).
 
@@ -1451,7 +1451,7 @@ Experimental Features
 * IPRangeSet() class added (EXPERIMENTAL).
 
   - the intention with this class is to allows you to create collections of
-    unique IP(), IPRange(), CIDR() and Wildcard() objects. It provides 
+    unique IP(), IPRange(), CIDR() and Wildcard() objects. It provides
     iteration over IPs in the collection as well as several membership based
     operations such as any_match() all_matches(), min_match() and max_match().
   - lots more work to do here. Please raise bugs and feature requests against
@@ -1466,10 +1466,10 @@ Date: 29th Sep 2008
 Specific bug fixes addressed in this release
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* Fixed Issue 15 in bug tracker. Bad validation and conversion of IPv4 
+* Fixed Issue 15 in bug tracker. Bad validation and conversion of IPv4
   mapped IPv6 address values in IPv6Strategy class. Covered with unit
   test cases.
-   
+
 * Updated PrefixLenDescriptor() class so that modifications to the property
   CIDR.prefixlen also update CIDR.first and CIDR.last keeping them in sync.
   Covered by unit test cases.
@@ -1487,7 +1487,7 @@ Specific bug fixes addressed in this release
 
 * CIDR constructor was throwing a TypeError for valid unicode string addresses
   which worked in previous releases. Fixed and covered with a unit test case.
-  
+
 * The methods CIDR.netmask() and CIDR.hostmask() contained code errors that
   were causing them to fail. Problem fixed and covered with unit test case.
 
@@ -1503,101 +1503,101 @@ Changes since 0.4.x
 **General**
 
 * Access to all important object attributes in all netaddr classes now takes
-  place via custom Python descriptor protocol classes. This has greatly 
+  place via custom Python descriptor protocol classes. This has greatly
   simplified internal class logic and made external attributes changes much
   safer and less error prone. It has also made aggregate classes such as CIDR
-  and Wildcard effectively read-write rather than read-only which they have 
+  and Wildcard effectively read-write rather than read-only which they have
   been up until this release.
 
 * Amended the way sort order is calculated for Addr and AddrRange (sub)class
-  instances so that the address type is taken into account as well as as the 
-  numerical value of the address or address range. The ascending sort order 
-  is IPv4, IPv6, EUI-48 and EUI-64. Sequences of AddrRange (sub)class 
-  instances now sort correctly! 
-  
-* Comparisons between instances of Addr and AddrRange (sub)classes now return 
-  False, rather than raising an AttributeError. 
-  
+  instances so that the address type is taken into account as well as as the
+  numerical value of the address or address range. The ascending sort order
+  is IPv4, IPv6, EUI-48 and EUI-64. Sequences of AddrRange (sub)class
+  instances now sort correctly!
+
+* Comparisons between instances of Addr and AddrRange (sub)classes now return
+  False, rather than raising an AttributeError.
+
 * Added checks and workaround code for Python runtime environments that suffer
   from the infamous socket module inet_aton('255.255.255.255') bug. This was
   discovered recently in Python 2.4.x on PowerPC under MacOS X. The fix also
   applies in cases where the socket module is not available (e.g. on Google
   App Engine).
 
-* All general Exception raising in the strategy module has now been replaced 
+* All general Exception raising in the strategy module has now been replaced
   with more specific exceptions, mainly ValueError (these were unintentionally
   missed out of the 0.4 release).
 
-* Implemented __hash__() operations for the Addr and AddrStrategy classes. This 
+* Implemented __hash__() operations for the Addr and AddrStrategy classes. This
   allows you to use IP, CIDR and Wildcard objects as keys in dictionaries and
   as elements in sets. Please note - this is currently an experimental feature
   which may change in future releases.
 
 * Added __ne__() operation to Addr and AddrRange classes.
 
-* Obeying the 'Law of Demeter', the address type of Addr and AddrRange 
+* Obeying the 'Law of Demeter', the address type of Addr and AddrRange
   (sub)class instances can be accessed using the property directly :-
-  
+
     obj.addr_type  # 0.5 onwards
-    
-  rather than having to go via the strategy object :- 
-  
+
+  rather than having to go via the strategy object :-
+
     obj.strategy.addr_type  # 0.4 and earlier
 
-* Renamed the AT_DESCR lookup dictionary to AT_NAMES. Removed invalid and 
+* Renamed the AT_DESCR lookup dictionary to AT_NAMES. Removed invalid and
   duplicated imports from all modules.
 
 **Addr class changes**
 
-* Removed the setvalue() method from the Addr class and replaced all uses of 
+* Removed the setvalue() method from the Addr class and replaced all uses of
   __setattr__() replaced by custom descriptors throughout.
 
 **IP class changes**
 
 * Removed the ambiguity with masklen and prefixlen attributes in the IP class.
   prefixlen now denotes the number of bits that define the netmask for an IP
-  address. The new method netmask_bits() returns the number of non-zero bits 
+  address. The new method netmask_bits() returns the number of non-zero bits
   in an IP object if the is_netmask() method returns True. A prefixlen value
-  other than /32 for an address where is_netmask() returns True is invalid 
+  other than /32 for an address where is_netmask() returns True is invalid
   and will raise a ValueError exception.
 
 * Removed the family() method from the IP class. It duplicates information
   now provided by the prefixlen property.
 
-* IP class has several new methods. is_multicast() and is_unicast() quickly 
-  tell you what category of IP address you have and while ipv4() and ipv6() 
+* IP class has several new methods. is_multicast() and is_unicast() quickly
+  tell you what category of IP address you have and while ipv4() and ipv6()
   act as IPv4 <-> IPv6 conversions or copy constructors depending on context.
-  
+
 * Reverse DNS lookup entries now contain a trailing, top-level period (.)
   character appended to them.
-  
+
 * Added the hostname() method to IP instances which performs a reverse DNS
 
-* The IP class __str__() method now omits the subnet prefix is now implicit 
+* The IP class __str__() method now omits the subnet prefix is now implicit
   for IPv4 addresses that are /32 and IPv6 addresses that are /128. Subnet
   prefix is maintained in return value for all other values.
 
 **AddrRange class changes**
 
-* The AddrRange class no longer stores instances of Addr (sub)classes for the 
+* The AddrRange class no longer stores instances of Addr (sub)classes for the
   first and last address in the range. The instance variables self.start_addr
-  and self.stop_addr have been renamed to self.first and self.last and the 
+  and self.stop_addr have been renamed to self.first and self.last and the
   methods obj.first() and obj.last() have been removed.
-  
-  Instead, self.first and self.last contain integer values and a reference 
-  to a strategy object is stored. Doing this is a lot more useful and cleaner 
+
+  Instead, self.first and self.last contain integer values and a reference
+  to a strategy object is stored. Doing this is a lot more useful and cleaner
   for implementing internal logic.
-  
+
   To get Addr (sub)class objects (or strings, hex etc when manipulating the
   the klass property) use the index values obj[0] and obj[-1] as a substitute
   for obj.first() and obj.last() respectively.
-    
-* AddrRange (sub)class instances now define the increment, __iadd__(), and 
-  decrement, __isub__(), operators. This allows you to 'slide' CIDRs and 
+
+* AddrRange (sub)class instances now define the increment, __iadd__(), and
+  decrement, __isub__(), operators. This allows you to 'slide' CIDRs and
   Wildcards upwards and downwards based on their block sizes.
 
-* The _retval() method has now been renamed data_flavour() - yes, the UK 
-  spelling ;-) You shouldn't really care much about this as it mostly for 
+* The _retval() method has now been renamed data_flavour() - yes, the UK
+  spelling ;-) You shouldn't really care much about this as it mostly for
   internal use. I gave it a decent name as I didn't see any real need to hide
   the functionality if users wanted it.
 
@@ -1607,7 +1607,7 @@ Changes since 0.4.x
   once the prefix bitmask has been applied can be disabled use the optional
   argument strict_bitmask=False. It is True (strictness enabled) by default.
 
-* Fixed a bug in abbreviated CIDR conversion. Subnet prefix for multicast 
+* Fixed a bug in abbreviated CIDR conversion. Subnet prefix for multicast
   address 224.0.0.0 is now /4 instead of /8.
 
 * The CIDR class now supports subtraction between two CIDR objects, returning
@@ -1615,14 +1615,14 @@ Changes since 0.4.x
   must be on the left hand side of the the expression, otherwise an empty list
   is return. Sorry, you are not allowed to create negative CIDRs ;-)
 
-* The function abbrev_to_cidr() has been renamed to and turned into the static 
+* The function abbrev_to_cidr() has been renamed to and turned into the static
   method CIDR.abbrev_to_verbose(). No major changes to the logic have been
   made.
-  
+
 **Wildcard class changes**
 
-* The Wildcard class now defines a static method Wildcard.is_valid() that 
-  allows you to perform validity tests on wildcard strings without fully 
+* The Wildcard class now defines a static method Wildcard.is_valid() that
+  allows you to perform validity tests on wildcard strings without fully
   instantiation a Wildcard object.
 
 ------------
@@ -1634,16 +1634,16 @@ Date: 7th Aug 2008
 Changes since 0.3.x
 ^^^^^^^^^^^^^^^^^^^
 
-* All general Exception raising has been replaced with more specific 
-  exceptions such as TypeError and ValueError and with the addition of two 
+* All general Exception raising has been replaced with more specific
+  exceptions such as TypeError and ValueError and with the addition of two
   custom exception classes, AddrFormatError and AddrConversionError.
 
 * The IP class now accepts a subnet prefix. It is *NOT* strict about non-zero
   bits to the right of implied subnet mask, unlike the CIDR class (see below).
 
-* The CIDR class is now completely strict about non-zero bits to the right of 
-  the implied subnet netmask and raises a ValueError if they exist, with a 
-  handy hint as to the correct CIDR to be used based on the supplied subnet 
+* The CIDR class is now completely strict about non-zero bits to the right of
+  the implied subnet netmask and raises a ValueError if they exist, with a
+  handy hint as to the correct CIDR to be used based on the supplied subnet
   prefix.
 
 * The CIDR class now also supports abbreviated CIDR ranges and uses older
@@ -1651,35 +1651,35 @@ Changes since 0.3.x
   explicitly provided. Supported forms now include 10, 10/8 and 192.168/16.
   Currently only supports these options for IPv4 CIDR address ranges.
 
-* __repr__() methods have been defined for all classes in the netaddr module 
+* __repr__() methods have been defined for all classes in the netaddr module
   producing executable Python statements that can be used to re-create the
   state of any object.
 
-* CIDR and Wildcard classes now have methods that support conversions between 
+* CIDR and Wildcard classes now have methods that support conversions between
   these two aggregate types :-
-    
+
     * CIDR -> Wildcard
     * Wildcard -> CIDR
-    
+
 ^^^^^^^^^^^^^^^^^^^^
 Housekeeping Changes
 ^^^^^^^^^^^^^^^^^^^^
 
-* Massive docstring review and tidy up with the inclusino of epydoc specific 
+* Massive docstring review and tidy up with the inclusino of epydoc specific
   syntax to spruce up auto-generated API documentation.
 
 * Thorough review of code using pylint.
 
-* Netaddr module now has the special __version__ variable defined which is 
+* Netaddr module now has the special __version__ variable defined which is
   also referenced by setup.py.
 
 * Some minor changes to setup.py and MANIFEST.in.
 
 * Constants and custom Exception classes have been moved to __init__.py from
   strategy.py
-  
+
 * An import * friendly __all__ has been defined for the netaddr namespace
   which should remove the need to delve too much into the address and strategy
   submodules.
-  
+
 * Fixed a number of line-ending issues in several files.
