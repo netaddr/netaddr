@@ -22,9 +22,9 @@ jobs:
           - pypy3.11
           - pypy3.12
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7.0.1
     - name: Set up uv with Python ${{ matrix.python-version }}
-      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
         version: "0.13.15"
         python-version: ${{ matrix.python-version }}
@@ -35,4 +35,4 @@ jobs:
         UV_NO_SYNC: "1"
       run: make ci
     - name: Report coverage to Codecov
-      uses: codecov/codecov-action@v4
+      uses: codecov/codecov-action@v7.1.1
