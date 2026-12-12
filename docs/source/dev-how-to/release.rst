@@ -4,11 +4,8 @@ How to release netaddr
 
 Here is how to go about releasing a new version of `netaddr`.
 
-* Make sure you have the necessary dependencies installed:
-
-  ::
-
-    pip install --upgrade wheel twine
+* Install `uv <https://docs.astral.sh/uv/getting-started/installation/>`_.
+  The publish target runs Twine through uv and uses Twine's usual PyPI credentials.
 
 * Pull down the latest set of changes for the ``master`` branch.
 

@@ -23,19 +23,15 @@ clean:
 	find . -name '*.pyo' -exec rm -f {} ';'
 
 dist: clean
-	pip install --upgrade build
 	@echo 'building netaddr release'
-	python -m build
+	uv build
 
 .PHONY: build-and-publish
 build-and-publish: dist
-	twine upload dist/*
+	uv tool run twine upload dist/*
 
 doc:
 	@echo 'building documentation'
-	pip install sphinx
-	pip install -r docs/requirements.txt
-	pip install -e .
 	cd docs/ && $(MAKE) -f Makefile clean html
 	cd docs/build/html && zip -r ../netaddr.zip *
 
@@ -44,7 +40,7 @@ download:
 	cd netaddr/eui/ && wget http://standards-oui.ieee.org/oui/oui.txt -O oui.txt
 	cd netaddr/eui/ && wget http://standards-oui.ieee.org/iab/iab.txt -O iab.txt
 	@echo 'rebuilding IEEE data file indices'
-	python netaddr/eui/ieee.py
+	uv run --locked --no-dev python netaddr/eui/ieee.py
 	@echo 'downloading latest IANA data'
 	cd netaddr/ip/ && wget https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xml -O ipv4-address-space.xml
 	cd netaddr/ip/ && wget https://www.iana.org/assignments/ipv6-address-space/ipv6-address-space.xml -O ipv6-address-space.xml
@@ -62,15 +58,15 @@ push_tags:
 ci: lint test-ci
 
 lint:
-	ruff format --check
+	uv run --locked ruff format --check
 
 fix:
-	ruff format
+	uv run --locked ruff format
 
 test:
 	@echo 'running test suite'
-	pytest
+	uv run --locked pytest
 
 .PHONY: test-ci
 test-ci:
-	pytest --cov-report term --cov-report html --cov-report xml --cov-report term-missing --cov=netaddr --cov-branch
+	uv run --locked pytest --cov-report term --cov-report html --cov-report xml --cov-report term-missing --cov=netaddr --cov-branch

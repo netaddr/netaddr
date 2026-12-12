@@ -1,7 +1,0 @@
-coverage==7.17.2
-iniconfig==2.0.0
-packaging==23.2
-pluggy==1.2.0
-pytest==7.4.4
-pytest-cov==4.1.0
-ruff==0.1.11

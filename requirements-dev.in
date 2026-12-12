@@ -1,5 +1,0 @@
-coverage>=7.17.2
-packaging
-pytest>=2.4.2
-pytest-cov
-ruff
