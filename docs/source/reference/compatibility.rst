@@ -19,10 +19,6 @@ Support for the following versions has been removed in 1.0.0:
 * 3.5
 * 3.6
 
-Support **deprecated and scheduled to be removed** in netaddr 2:
-
-* 3.7
-
 Supported operating systems
 ---------------------------
 
