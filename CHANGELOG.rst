@@ -14,6 +14,13 @@ Removed:
 
 * Drop support for Python 3.7 through 3.10, including the corresponding PyPy versions.
 
+Fixed:
+
+* Align :meth:`IPAddress.is_global` with the IANA special-purpose registries:
+  ``3fff::/20`` (documentation), ``5f00::/16`` (SRv6 SIDs), ``100:0:0:1::/64``
+  (dummy prefix), and ``192.88.99.2/32`` (6a44 relay) are not globally
+  reachable, and ``2001:1::3/128`` (DNS-SD anycast) is.
+
 --------------
 Release: 1.3.0
 --------------
