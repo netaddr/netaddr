@@ -1,0 +1,24 @@
+name: Close unattended PRs
+
+on: # zizmor: ignore[dangerous-triggers] The guard needs write access for fork PRs and only processes GitHub API metadata.
+  pull_request_target:
+    types: [opened]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  unattended-pr-guard:
+    name: Score and close unattended PRs
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      pull-requests: write # Read PR metadata, apply labels, and close PRs.
+    steps:
+    - uses: scrapy/unattended-pr-guard@2ea7eff575dd0912d03cf3e3ae7acf65052c6445 # 0.2.0
