@@ -14,6 +14,11 @@ Removed:
 
 * Drop support for Python 3.7 through 3.10, including the corresponding PyPy versions.
 
+Fixed:
+
+* Fix :func:`cidr_merge` expanding :class:`IPSet` arguments into individual addresses,
+  which caused pathological memory usage for large sets (#395)
+
 --------------
 Release: 1.3.0
 --------------

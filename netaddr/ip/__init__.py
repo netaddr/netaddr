@@ -1666,6 +1666,14 @@ def cidr_merge(ip_addrs):
     if not hasattr(ip_addrs, '__iter__'):
         raise ValueError('A sequence or iterator is expected!')
 
+    # An IPSet iterates as individual IP addresses. Merging one would therefore
+    # build a range per address and can exhaust memory for large sets (issue
+    # #395). Use the compact CIDR representation when available: the merged
+    # result is identical, but the work scales with the number of CIDRs rather
+    # than the number of addresses.
+    if hasattr(ip_addrs, 'iter_cidrs'):
+        ip_addrs = ip_addrs.iter_cidrs()
+
     ranges = []
 
     for ip in ip_addrs:
