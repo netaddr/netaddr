@@ -572,7 +572,7 @@ class IPAddress(BaseIP):
         elif self._module.version == 6:
             if 0 <= self._value <= _ipv4.max_int:
                 ip = klass(self._value, 4)
-            elif _ipv4.max_int <= self._value <= 0xFFFFFFFFFFFF:
+            elif 0xFFFF00000000 <= self._value <= 0xFFFFFFFFFFFF:
                 ip = klass(self._value - 0xFFFF00000000, 4)
             else:
                 raise AddrConversionError(
@@ -1273,7 +1273,7 @@ class IPNetwork(BaseIP, IPListMixin):
             if 0 <= self._value <= _ipv4.max_int:
                 addr = _ipv4.int_to_str(self._value)
                 ip = klass('%s/%d' % (addr, self.prefixlen - 96))
-            elif _ipv4.max_int <= self._value <= 0xFFFFFFFFFFFF:
+            elif 0xFFFF00000000 <= self._value <= 0xFFFFFFFFFFFF:
                 addr = _ipv4.int_to_str(self._value - 0xFFFF00000000)
                 ip = klass('%s/%d' % (addr, self.prefixlen - 96))
             else:
