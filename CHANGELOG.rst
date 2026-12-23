@@ -14,6 +14,12 @@ Removed:
 
 * Drop support for Python 3.7 through 3.10, including the corresponding PyPy versions.
 
+Fixed:
+
+* Raise :exc:`AddrConversionError` from :meth:`IPNetwork.ipv4` for IPv6 networks with
+  a prefix shorter than /96 instead of an :exc:`AddrFormatError` about a negative prefix
+  (`#430 <https://github.com/netaddr/netaddr/issues/430>`_)
+
 --------------
 Release: 1.3.0
 --------------

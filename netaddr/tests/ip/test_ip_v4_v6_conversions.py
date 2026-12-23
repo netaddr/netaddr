@@ -1,4 +1,6 @@
-from netaddr import IPAddress, IPNetwork
+import pytest
+
+from netaddr import AddrConversionError, IPAddress, IPNetwork
 
 
 def test_ip_v4_to_ipv6_mapped():
@@ -29,6 +31,17 @@ def test_ip_v6_to_ipv4():
     )
     assert IPNetwork('::ffff:192.0.2.1/119').ipv4() == IPNetwork('192.0.2.1/23')
     assert IPNetwork('::192.0.2.1/119').ipv4() == IPNetwork('192.0.2.1/23')
+
+
+@pytest.mark.parametrize('network', ['::/0', '::/95', '::ffff:0:0/95'])
+def test_ip_v6_to_ipv4_prefix_too_short(network):
+    with pytest.raises(AddrConversionError):
+        IPNetwork(network).ipv4()
+
+
+def test_ip_v6_to_ipv4_prefix_96():
+    assert IPNetwork('::/96').ipv4() == IPNetwork('0.0.0.0/0')
+    assert IPNetwork('::ffff:0:0/96').ipv4() == IPNetwork('0.0.0.0/0')
 
 
 def test_ip_v6_to_ipv6():

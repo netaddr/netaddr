@@ -1270,6 +1270,12 @@ class IPNetwork(BaseIP, IPListMixin):
         if self._module.version == 4:
             ip = klass('%s/%d' % (self.ip, self.prefixlen))
         elif self._module.version == 6:
+            if self.prefixlen < 96:
+                # The network covers more than the 32 bits an IPv4 address
+                # has, so there is no equivalent IPv4 network.
+                raise AddrConversionError(
+                    'IPv6 network %s unsuitable for conversion to IPv4!' % self
+                )
             if 0 <= self._value <= _ipv4.max_int:
                 addr = _ipv4.int_to_str(self._value)
                 ip = klass('%s/%d' % (addr, self.prefixlen - 96))
