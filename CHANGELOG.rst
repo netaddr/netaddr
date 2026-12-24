@@ -10,6 +10,10 @@ Added:
 
 * Declare support for CPython 3.13, 3.14, and 3.15 and PyPy 3.11 and 3.12.
 
+Fixed:
+
+* Testing whether an :class:`IPRange` is in an :class:`IPSet` no longer raises ``TypeError``.
+
 Removed:
 
 * Drop support for Python 3.7 through 3.10, including the corresponding PyPy versions.

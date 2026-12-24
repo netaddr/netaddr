@@ -748,3 +748,13 @@ def test_ipset_converts_to_cidr_networks_v6():
 
 def test_ipset_is_weak_referencable():
     weakref.ref(IPSet())
+
+
+def test_ipset_contains_iprange():
+    ipset = IPSet(['192.0.2.0/29', '192.0.2.8/30'])
+
+    assert IPRange('192.0.2.0', '192.0.2.11') in ipset
+    assert IPRange('192.0.2.3', '192.0.2.9') in ipset
+    assert IPRange('192.0.2.3', '192.0.2.12') not in ipset
+    assert IPRange('192.0.2.20', '192.0.2.21') not in ipset
+    assert IPRange('2001:db8::1', '2001:db8::2') not in ipset

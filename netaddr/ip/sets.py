@@ -223,10 +223,13 @@ class IPSet(object):
 
     def __contains__(self, ip):
         """
-        :param ip: An IP address or subnet.
+        :param ip: An IP address or subnet, or an IPRange.
 
-        :return: ``True`` if IP address or subnet is a member of this IP set.
+        :return: ``True`` if IP address, subnet or range is a member of this IP set.
         """
+        if isinstance(ip, IPRange):
+            return all(cidr in self for cidr in ip.cidrs())
+
         # Iterating over self._cidrs is an O(n) operation: 1000 items in
         # self._cidrs would mean 1000 loops. Iterating over all possible
         # supernets loops at most 32 times for IPv4 or 128 times for IPv6,
