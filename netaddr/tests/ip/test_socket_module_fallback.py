@@ -27,12 +27,21 @@ def test_inet_ntop_and_inet_pton_ipv6_conversion(actual, expected):
     assert inet_ntop(AF_INET6, inet_pton(AF_INET6, actual)) == expected
 
 
+def test_inet_ntoa_ipv4_conversion():
+    assert inet_ntoa(b'\x01\x02\x03\x04') == '1.2.3.4'
+    assert inet_ntop(AF_INET, inet_pton(AF_INET, '1.2.3.4')) == '1.2.3.4'
+    assert inet_ntop(AF_INET, b'\x7f\x00\x00\x01') == '127.0.0.1'
+
+
 def test_inet_ntoa_ipv4_exceptions():
     with pytest.raises(TypeError):
         inet_ntoa(1)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         inet_ntoa('\x00')
+
+    with pytest.raises(ValueError):
+        inet_ntoa(b'\x00')
 
 
 def test_inet_pton_ipv4_exceptions():
