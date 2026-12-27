@@ -1,4 +1,6 @@
-from netaddr import IPAddress, IPNetwork
+import pytest
+
+from netaddr import AddrConversionError, IPAddress, IPNetwork
 
 
 def test_ip_v4_to_ipv6_mapped():
@@ -21,6 +23,18 @@ def test_ip_v4_to_ipv6_compatible():
     assert ip.ipv4() == IPNetwork('192.0.2.1/23')
     assert ip.ipv6() == IPNetwork('::ffff:192.0.2.1/119')
     assert ip.ipv6(ipv4_compatible=True) == IPNetwork('::192.0.2.1/119')
+
+
+def test_ip_v6_to_ipv4_errors():
+    with pytest.raises(AddrConversionError):
+        IPAddress('::1:0:0').ipv4()
+    with pytest.raises(AddrConversionError):
+        IPNetwork('::1:0:0/96').ipv4()
+    with pytest.raises(AddrConversionError):
+        IPNetwork('::/0').ipv4()
+    with pytest.raises(AddrConversionError):
+        IPNetwork('::/95').ipv4()
+    assert IPNetwork('::/96').ipv4() == IPNetwork('0.0.0.0/0')
 
 
 def test_ip_v6_to_ipv4():
