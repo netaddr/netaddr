@@ -1634,13 +1634,20 @@ def cidr_abbrev_to_verbose(abbrev_cidr):
         if len(tokens) > 4:
             #   Not a recognisable format.
             return abbrev_cidr
+        try:
+            if any(not 0 <= int(token) <= 255 for token in tokens):
+                #   Not a recognisable format.
+                return abbrev_cidr
+        except ValueError:
+            #   Not a recognisable format.
+            return abbrev_cidr
         for i in range(4 - len(tokens)):
             tokens.append('0')
 
         if prefix is None:
             try:
                 prefix = classful_prefix(tokens[0])
-            except ValueError:
+            except (ValueError, IndexError):
                 return abbrev_cidr
 
         return '%s/%s' % ('.'.join(tokens), prefix)

@@ -274,6 +274,9 @@ def expand_partial_address(addr):
             raise error
 
         if 1 <= len(tokens) <= 4:
+            for token in tokens:
+                if not 0 <= int(token) <= 255:
+                    raise error
             for i in range(4 - len(tokens)):
                 tokens.append('0')
         else:
